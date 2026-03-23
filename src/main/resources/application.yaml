@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: RetryingClient
+
+server:
+  port: 8081
