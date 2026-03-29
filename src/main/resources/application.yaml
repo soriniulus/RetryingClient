@@ -9,7 +9,10 @@ management:
   endpoints:
     web:
       exposure:
-        include: health, metrics, circuitbreakerevents
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
 
 resilience4j:
   circuitbreaker:
@@ -31,3 +34,9 @@ resilience4j:
         retryExceptions:
           - feign.RetryableException
           - java.io.IOException
+
+feign:
+  client:
+    flakyService:
+      url: http://flaky-service:8080
+
